@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check बैनर: एक «三重一大» निर्णय रजिस्टर को «कौन-सी पंक्ति, कौन-सा स्तंभ, क्या अंतर» की सूची में बदलता है — दाईं ओर पंक्ति 1 की पूर्व-अध्ययन तिथि 2026-03-10 बैठक की तिथि 2026-03-05 के बाद है, और अंतर-कार्ड locator / found / expected / fix के साथ पंक्ति और स्तंभ दिखाता है; केवल अंतर, निर्णय समीक्षक के पास">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check बैनर: एक «三重一大» निर्णय रजिस्टर को «कौन-सी पंक्ति, कौन-सा स्तंभ, क्या अंतर» की सूची में बदलता है — दाईं ओर पंक्ति 1 की पूर्व-अध्ययन तिथि 2026-03-10 बैठक की तिथि 2026-03-05 के बाद है, और अंतर-कार्ड locator / found / expected / fix के साथ पंक्ति और स्तंभ दिखाता है; केवल अंतर, निर्णय समीक्षक के पास">
 </picture>
 
 # dsh-soe-decision-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-soe-decision-check
 रजिस्टर जो पहले से कहता है, जाँचकर्ता उसे पंक्ति-दर-पंक्ति मिलाता है; जो रजिस्टर नहीं कहता, उसे न भरता है न अनुमान लगाता है। आउटपुट ऐसे निष्कर्षों की सूची है जिसमें `locator` (कौन-सी पंक्ति, कौन-सा फ़ील्ड), `found` (क्या पढ़ा गया), `expected` (क्या होना चाहिए था) और `fix` (क्या सुधारें) होते हैं, मानवीय पुनरीक्षण के लिए। शुद्ध ESM: कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, और मूल फ़ाइल कभी नहीं बदलती।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soe-decision-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="dsh-soe-decision-check की संरचना (तीन खंडों वाली प्रक्रिया-रिकॉर्ड पट्टी): रजिस्टर (हेडर + वे 9 पंक्ति-स्तंभ जिन्हें नियम पढ़ते हैं) और नियम-पैक (8 नियम, लोड पर शब्दशः उद्धरण और गंभीरता-सीमा की जाँच) runTableCheck() में मिलते हैं; पंक्ति 1 एक ही पट्टी में ① पूर्व-अध्ययन (2026-02-20) → ② बैठक समीक्षा (2026-03-05) → ③ संकल्प रिकॉर्ड के रूप में खींची गई है; SD-001 पहले खंड में खाली proposal और basis दर्ज करता है, SD-003 खंडों के बीच दोनों तिथियों की तुलना करता है (02-20 ≤ 03-05, उत्तीर्ण), SD-006 values खाली होने से skipped में जाता है; निर्गम issues[] (पंक्ति 1 · फ़ील्ड proposal, warn 1) और skipped[] (हर नियम का कारण) हैं, और निर्णय रिपोर्ट में नहीं है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="dsh-soe-decision-check की संरचना (तीन खंडों वाली प्रक्रिया-रिकॉर्ड पट्टी): रजिस्टर (हेडर + वे 9 पंक्ति-स्तंभ जिन्हें नियम पढ़ते हैं) और नियम-पैक (8 नियम, लोड पर शब्दशः उद्धरण और गंभीरता-सीमा की जाँच) runTableCheck() में मिलते हैं; पंक्ति 1 एक ही पट्टी में ① पूर्व-अध्ययन (2026-02-20) → ② बैठक समीक्षा (2026-03-05) → ③ संकल्प रिकॉर्ड के रूप में खींची गई है; SD-001 पहले खंड में खाली proposal और basis दर्ज करता है, SD-003 खंडों के बीच दोनों तिथियों की तुलना करता है (02-20 ≤ 03-05, उत्तीर्ण), SD-006 values खाली होने से skipped में जाता है; निर्गम issues[] (पंक्ति 1 · फ़ील्ड proposal, warn 1) और skipped[] (हर नियम का कारण) हैं, और निर्णय रिपोर्ट में नहीं है">
 </picture>
 
-![dsh-soe-decision-check का असली टर्मिनल रन](docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

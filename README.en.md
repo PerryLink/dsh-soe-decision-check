@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check banner: turns one SOE decision register into a list of which row, which column and what differs — the specimen on the right shows row 1 with a pre-study date 2026-03-10 after the meeting date 2026-03-05, and the difference card pins locator / found / expected / fix; differences only, the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check banner: turns one SOE decision register into a list of which row, which column and what differs — the specimen on the right shows row 1 with a pre-study date 2026-03-10 after the meeting date 2026-03-05, and the difference card pins locator / found / expected / fix; differences only, the verdict stays with the reviewer">
 </picture>
 
 # dsh-soe-decision-check
@@ -45,8 +45,8 @@ dsh plugin --profile <name> add dsh-soe-decision-check
 What the register already states, the checker compares line by line; what the register does not state, it neither fills in nor guesses. The output is a list of findings carrying `locator` (which row, which field), `found` (what was read), `expected` (what it should have been), and `fix` (what to change), for a human to review. Pure ESM: no network, no model call, and the original file is never modified.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soe-decision-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="dsh-soe-decision-check structure (a three-segment procedure trace band): the register (header plus the nine row columns the rules read) and the rule pack (eight rules, load-time checks on verbatim excerpts and severity caps) meet in runTableCheck(); row 1 is drawn as one trace band running 1) pre-study 2026-02-20, 2) meeting review 2026-03-05, 3) resolution record; SD-001 reports the empty proposal and basis in the pre-study segment, SD-003 compares the two dates across segments (02-20 ≤ 03-05 passes), SD-006 is skipped because its values ship empty; the exits are issues[] (row 1 · field proposal, warn 1) and skipped[] with one reason per rule, and the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="dsh-soe-decision-check structure (a three-segment procedure trace band): the register (header plus the nine row columns the rules read) and the rule pack (eight rules, load-time checks on verbatim excerpts and severity caps) meet in runTableCheck(); row 1 is drawn as one trace band running 1) pre-study 2026-02-20, 2) meeting review 2026-03-05, 3) resolution record; SD-001 reports the empty proposal and basis in the pre-study segment, SD-003 compares the two dates across segments (02-20 ≤ 03-05 passes), SD-006 is skipped because its values ship empty; the exits are issues[] (row 1 · field proposal, warn 1) and skipped[] with one reason per rule, and the verdict stays with the reviewer">
 </picture>
 
 ## Three-step setup
@@ -126,7 +126,7 @@ Registers one tool, `soe_decision_check`: read one register, apply one versioned
 
 ### Examples
 
-![dsh-soe-decision-check: real terminal run](docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

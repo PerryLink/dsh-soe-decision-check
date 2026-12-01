@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check, cabecera: convierte un registro de asuntos de decisión «三重一大» en una lista de qué fila, qué columna y qué difiere — a la derecha, la fila 1 tiene la fecha de estudio previo 2026-03-10 posterior a la fecha de reunión 2026-03-05, y la tarjeta de diferencias fija locator / found / expected / fix; solo diferencias, la conclusión queda en manos del revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check, cabecera: convierte un registro de asuntos de decisión «三重一大» en una lista de qué fila, qué columna y qué difiere — a la derecha, la fila 1 tiene la fecha de estudio previo 2026-03-10 posterior a la fecha de reunión 2026-03-05, y la tarjeta de diferencias fija locator / found / expected / fix; solo diferencias, la conclusión queda en manos del revisor">
 </picture>
 
 # dsh-soe-decision-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-soe-decision-check
 Lo que el registro ya declara, el verificador lo compara línea por línea; lo que el registro no declara, no lo rellena ni lo adivina. La salida es una lista de hallazgos con `locator` (qué fila, qué campo), `found` (qué se leyó), `expected` (qué debería haber) y `fix` (qué corregir), para revisión humana. ESM puro: sin red, sin llamadas al modelo y sin modificar el archivo original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soe-decision-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-soe-decision-check (una banda de rastro en tres tramos): el registro (cabecera + las 9 columnas de fila que leen las reglas) y el paquete de reglas (8 reglas, con validación en carga de citas literales y topes de gravedad) confluyen en runTableCheck(); la fila 1 se dibuja como una sola banda ① estudio previo (2026-02-20) → ② reunión (2026-03-05) → ③ registro de la resolución; SD-001 marca proposal y basis vacíos en el primer tramo, SD-003 compara las dos fechas entre tramos (02-20 ≤ 03-05, pasa) y SD-006 queda en skipped por no tener values; las salidas son issues[] (fila 1 · campo proposal, warn 1) y skipped[] con el motivo de cada regla, y la conclusión no está en el informe">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-soe-decision-check (una banda de rastro en tres tramos): el registro (cabecera + las 9 columnas de fila que leen las reglas) y el paquete de reglas (8 reglas, con validación en carga de citas literales y topes de gravedad) confluyen en runTableCheck(); la fila 1 se dibuja como una sola banda ① estudio previo (2026-02-20) → ② reunión (2026-03-05) → ③ registro de la resolución; SD-001 marca proposal y basis vacíos en el primer tramo, SD-003 compara las dos fechas entre tramos (02-20 ≤ 03-05, pasa) y SD-006 queda en skipped por no tener values; las salidas son issues[] (fila 1 · campo proposal, warn 1) y skipped[] con el motivo de cada regla, y la conclusión no está en el informe">
 </picture>
 
-![dsh-soe-decision-check: ejecución real de terminal](docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
