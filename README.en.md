@@ -7,13 +7,13 @@
 
 # dsh-soe-decision-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Turn one “three-important-and-one-large” decision register into a list of what is inconsistent, where, and what to fix — differences only, never a compliance verdict.**
 
 A DeepSeek Harness checker for state-owned enterprise governance and compliance staff: it reads one decision register — the enterprise header plus one row per matter — applies a versioned rule pack, and returns findings you can locate and re-check line by line.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
