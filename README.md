@@ -7,7 +7,7 @@
 
 # dsh-soe-decision-check
 
-当前版本 `0.2.22`。
+当前版本 `0.2.23`。
 
 **把一份「三重一大」决策台账逐行核对成「哪一行、哪一栏、差什么」的清单——只列差异，不判合规。**
 
@@ -38,9 +38,9 @@ dsh plugin --profile <name> add dsh-soe-decision-check
 
 ## 它是什么
 
-![dsh-soe-decision-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-soe-decision-check` 读取一份「三重一大」决策事项台账——企业表头加每个议题一行——核对这份台账自身的程序留痕：每个议题是否记录了议题内容或决策依据、标注为经前置研究的议题是否记录了研究日期、前置研究日期是否不晚于会议审议日期、是否记录了决议结论、已决议的议题是否记录了表决结果、事项类别是否出自你配置的取值口径、台账是否声明企业与决策机构、议题序号是否唯一。
 

@@ -7,7 +7,7 @@
 
 # dsh-soe-decision-check
 
-Current version `0.2.22`.
+Current version `0.2.23`.
 
 **Turn one “three-important-and-one-large” decision register into a list of what is inconsistent, where, and what to fix — differences only, never a compliance verdict.**
 
@@ -126,9 +126,9 @@ Registers one tool, `soe_decision_check`: read one register, apply one versioned
 
 ### Examples
 
-![dsh-soe-decision-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 

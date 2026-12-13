@@ -47,9 +47,9 @@ Lo que el registro ya declara, el verificador lo compara línea por línea; lo q
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-soe-decision-check (una banda de rastro en tres tramos): el registro (cabecera + las 9 columnas de fila que leen las reglas) y el paquete de reglas (8 reglas, con validación en carga de citas literales y topes de gravedad) confluyen en runTableCheck(); la fila 1 se dibuja como una sola banda ① estudio previo (2026-02-20) → ② reunión (2026-03-05) → ③ registro de la resolución; SD-001 marca proposal y basis vacíos en el primer tramo, SD-003 compara las dos fechas entre tramos (02-20 ≤ 03-05, pasa) y SD-006 queda en skipped por no tener values; las salidas son issues[] (fila 1 · campo proposal, warn 1) y skipped[] con el motivo de cada regla, y la conclusión no está en el informe">
 </picture>
 
-![dsh-soe-decision-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 

@@ -47,9 +47,9 @@ dsh plugin --profile <name> add dsh-soe-decision-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-flow-v5-light.svg" width="100%" alt="dsh-soe-decision-check की संरचना (तीन खंडों वाली प्रक्रिया-रिकॉर्ड पट्टी): रजिस्टर (हेडर + वे 9 पंक्ति-स्तंभ जिन्हें नियम पढ़ते हैं) और नियम-पैक (8 नियम, लोड पर शब्दशः उद्धरण और गंभीरता-सीमा की जाँच) runTableCheck() में मिलते हैं; पंक्ति 1 एक ही पट्टी में ① पूर्व-अध्ययन (2026-02-20) → ② बैठक समीक्षा (2026-03-05) → ③ संकल्प रिकॉर्ड के रूप में खींची गई है; SD-001 पहले खंड में खाली proposal और basis दर्ज करता है, SD-003 खंडों के बीच दोनों तिथियों की तुलना करता है (02-20 ≤ 03-05, उत्तीर्ण), SD-006 values खाली होने से skipped में जाता है; निर्गम issues[] (पंक्ति 1 · फ़ील्ड proposal, warn 1) और skipped[] (हर नियम का कारण) हैं, और निर्णय रिपोर्ट में नहीं है">
 </picture>
 
-![dsh-soe-decision-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
+![dsh-soe-decision-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 
