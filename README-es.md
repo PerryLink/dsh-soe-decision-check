@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check, cabecera: convierte un registro de asuntos de decisión «三重一大» en una lista de qué fila, qué columna y qué difiere — a la derecha, la fila 1 tiene la fecha de estudio previo 2026-03-10 posterior a la fecha de reunión 2026-03-05, y la tarjeta de diferencias fija locator / found / expected / fix; solo diferencias, la conclusión queda en manos del revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-soe-decision-check: la llamada soe_decision_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de comprobación del libro de decisiones (1 warn: la fila 1 tiene proposal y basis vacíos, con su cláusula y una sugerencia de revisión; 1 comprobación SD-006 figura como no ejecutada porque el paquete de reglas no configura el dominio de valores de category)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>soe_decision_check</code> — la entrada es el `samples/quickstart/input/SD-001-unsafe.json` del repositorio (material del libro de decisiones SOE) y la salida es informe de comprobación del libro de decisiones (1 warn: la fila 1 tiene proposal y basis vacíos, con su cláusula y una sugerencia de revisión; 1 comprobación SD-006 figura como no ejecutada porque el paquete de reglas no configura el dominio de valores de category). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-soe-decision-check
 
@@ -355,6 +354,8 @@ node ../scripts/sync-shared.mjs dsh-soe-decision-check    # copia el kit compart
 ```
 
 Puerta previa a la publicación: `pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run check:readmes`.
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png`: `soe_decision_check` se ejecutó de verdad sobre el `samples/quickstart/input/SD-001-unsafe.json` del repositorio (material del libro de decisiones SOE) (ejecución local de `tool.execute()` + `tool.output.render()`; las entradas vienen de las muestras `samples/quickstart` del repositorio y la construcción de la entrada está registrada en el `capture.json` contiguo); su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 El plugin es **solo datos**: `src/model.ts` declara la forma de la tabla, el kit compartido aporta el lector y el motor de comprobación, y el paquete de reglas declara cada comprobación. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para la cabecera, SVG escrito a mano para la estructura) y se pueden reejecutar sin riesgo: `python scripts/gen-readme-assets.py` escribe `docs/assets/dsh-soe-decision-check-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-soe-decision-check-flow-v5-{light,dark}.svg` (cabecera localizada, figura de estructura solo con tokens compartida por los cinco idiomas). El diagrama de flujo antiguo y las imágenes de demostración permanecen en `docs/assets/` para los enlaces externos.
 

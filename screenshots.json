@@ -12,5 +12,37 @@
     "alt": "Animated dsh-soe-decision-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-soe-decision-check real tool-result card: the soe_decision_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine decision-ledger check report (1 warn: row 1 has both proposal and basis empty, with its clause source and a review suggestion; 1 check SD-006 listed as not-executed because the rule pack does not configure the category value domain)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>soe_decision_check</code> tool result — the input is the repo's `samples/quickstart/input/SD-001-unsafe.json` (SOE major-decision ledger material) and the output is the tool's genuine decision-ledger check report (1 warn: row 1 has both proposal and basis empty, with its clause source and a review suggestion; 1 check SD-006 listed as not-executed because the rule pack does not configure the category value domain). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:42:14.974Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-tt/toolview-soe-decision-20261213/session.v4.jsonl",
+    "session_id": "toolview-soe-decision-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-tt/scripts/capture-real.mjs <token-url-file> toolview-soe-decision-20261213 soe_decision_check docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png capture-facts.json",
+    "input_construction": "The input is the repo's committed samples/quickstart material (SD-001-unsafe.json), read through the shipped tool registered by the real plugin apply(); no network. The output is the tool's real render() text (report with its 检查时间 taken at the real run).",
+    "selectors": {
+      "tool_card": "[data-tool=\"soe_decision_check\"]",
+      "card_state_ok": "[data-tool=\"soe_decision_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"soe_decision_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"soe_decision_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"soe_decision_check\" and the real input (the committed SD-001-unsafe.json material rendered as the card input JSON)",
+      "output section is the tool's real render() text: \"# dsh-soe-decision-check 检查结果\", the 统计 line (错误 0 · 提示 1 · 参考 0), the SD-001 empty-proposal/basis warning and the SD-006 not-executed check",
+      "the output carries the clause source and review suggestion for the finding",
+      "input construction recorded: the material is the repo's committed samples/quickstart input; no network",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "74bcf3cecc769f7d2599881446be0b5c6fbbadad17d769be82393023af9e8058",
+    "image_bytes": 140333
   }
 ]

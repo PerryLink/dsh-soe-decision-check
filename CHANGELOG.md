@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.24] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `soe_decision_check` output on the committed `samples/quickstart/input/SD-001-unsafe.json` material (1 warn: row 1 has both proposal and basis empty, with its clause source and review suggestion; 1 check SD-006 not executed because the rule pack does not configure the category value domain). `capture.json` and `screenshots.json` now record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus the input construction. README version lines synced to 0.2.24. The generated hero/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.2.23] - 2026-12-13
 
 ### Changed

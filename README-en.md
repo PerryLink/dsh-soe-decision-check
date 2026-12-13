@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check banner: turns one SOE decision register into a list of which row, which column and what differs — the specimen on the right shows row 1 with a pre-study date 2026-03-10 after the meeting date 2026-03-05, and the difference card pins locator / found / expected / fix; differences only, the verdict stays with the reviewer">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png" width="100%" alt="dsh-soe-decision-check real tool-result card: the soe_decision_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine decision-ledger check report (1 warn: row 1 has both proposal and basis empty, with its clause source and a review suggestion; 1 check SD-006 listed as not-executed because the rule pack does not configure the category value domain)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>soe_decision_check</code> tool result — the input is the repo's `samples/quickstart/input/SD-001-unsafe.json` (SOE major-decision ledger material) and the output is the tool's genuine decision-ledger check report (1 warn: row 1 has both proposal and basis empty, with its clause source and a review suggestion; 1 check SD-006 listed as not-executed because the rule pack does not configure the category value domain). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-soe-decision-check
 
-Current version `0.2.23`.
+Current version `0.2.24`.
 
 **Turn one “three-important-and-one-large” decision register into a list of what is inconsistent, where, and what to fix — differences only, never a compliance verdict.**
 
@@ -370,6 +369,8 @@ node ../scripts/sync-shared.mjs dsh-soe-decision-check    # copy the shared kit 
 ```
 
 Pre-release gate: `pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run check:readmes`.
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png`: `soe_decision_check` was run for real on the repo's `samples/quickstart/input/SD-001-unsafe.json` (SOE major-decision ledger material) (locally executing `tool.execute()` + `tool.output.render()`; inputs come from the repo's own `samples/quickstart` samples and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 The plugin is **data-only**: `src/model.ts` declares the table shape, the shared kit supplies the reader and the check engine, and the rule pack declares every check. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the hero, hand-written SVG for the structure figure) and are safe to re-run: `python scripts/gen-readme-assets.py` writes `docs/assets/dsh-soe-decision-check-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-soe-decision-check-flow-v5-{light,dark}.svg` (localized hero, token-only structure figure shared by all five languages). The older single-skin flow diagram and the demo images stay in `docs/assets/` for external deep links.
 

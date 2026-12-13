@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-zh-light.webp" width="100%" alt="dsh-soe-decision-check 横幅：把一份「三重一大」决策台账逐行核对成「哪一行、哪一栏、差什么」的清单——右侧台账样例中第 1 行的前置研究日期 2026-03-10 晚于会议日期 2026-03-05，差异卡按 locator / found / expected / fix 定位到行与栏；只列差异，结论留给复核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png" width="100%" alt="dsh-soe-decision-check 真实工具结果卡片：DeepSeek Harness Web UI 中 soe_decision_check 工具调用展开后的输入参数与工具真实返回的决策台账检查报告（1 条 warn：第 1 行 proposal、basis 两栏为空，并附条款出处与建议核对方向；1 项检查 SD-006 因规则库未配置 category 取值口径而列入「未执行」）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>soe_decision_check</code> 工具结果的真实渲染——输入为仓内 `samples/quickstart/input/SD-001-unsafe.json`（「三重一大」决策台账材料），输出是工具真实返回的决策台账检查报告（1 条 warn：第 1 行 proposal、basis 两栏为空，并附条款出处与建议核对方向；1 项检查 SD-006 因规则库未配置 category 取值口径而列入「未执行」）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-soe-decision-check
 
-当前版本 `0.2.23`。
+当前版本 `0.2.24`。
 
 **把一份「三重一大」决策台账逐行核对成「哪一行、哪一栏、差什么」的清单——只列差异，不判合规。**
 
@@ -357,6 +356,8 @@ node ../scripts/sync-shared.mjs dsh-soe-decision-check    # 把 ../_shared 的�
 ```
 
 发布前门禁：`pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run check:readmes`。
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png`：`soe_decision_check` 在仓内 `samples/quickstart/input/SD-001-unsafe.json`（「三重一大」决策台账材料）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入取自仓内 `samples/quickstart` 的提交样例，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 插件是 **data-only**：`src/model.ts` 声明表格形状，共享件提供读取器与检查引擎，规则库声明每一条检查。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero，手写 SVG 画结构图）：`python scripts/gen-readme-assets.py` 写出 `docs/assets/dsh-soe-decision-check-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-soe-decision-check-flow-v5-{light,dark}.svg`。hero 分 zh/en 两版，结构图只用命令 token，五语共用；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用。
 

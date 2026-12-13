@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check बैनर: एक «三重一大» निर्णय रजिस्टर को «कौन-सी पंक्ति, कौन-सा स्तंभ, क्या अंतर» की सूची में बदलता है — दाईं ओर पंक्ति 1 की पूर्व-अध्ययन तिथि 2026-03-10 बैठक की तिथि 2026-03-05 के बाद है, और अंतर-कार्ड locator / found / expected / fix के साथ पंक्ति और स्तंभ दिखाता है; केवल अंतर, निर्णय समीक्षक के पास">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png" width="100%" alt="dsh-soe-decision-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में soe_decision_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और निर्णय-लेजर जाँच रिपोर्ट (1 warn: पंक्ति 1 में proposal और basis दोनों खाली, साथ में clause स्रोत और समीक्षा सुझाव; 1 जाँच SD-006 "निष्पादित नहीं" सूचीबद्ध क्योंकि rule pack category का मान-क्षेत्र कॉन्फ़िगर नहीं करता)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>soe_decision_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी की `samples/quickstart/input/SD-001-unsafe.json` (SOE प्रमुख-निर्णय लेजर सामग्री) है और आउटपुट निर्णय-लेजर जाँच रिपोर्ट (1 warn: पंक्ति 1 में proposal और basis दोनों खाली, साथ में clause स्रोत और समीक्षा सुझाव; 1 जाँच SD-006 "निष्पादित नहीं" सूचीबद्ध क्योंकि rule pack category का मान-क्षेत्र कॉन्फ़िगर नहीं करता)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-soe-decision-check
 
@@ -355,6 +354,8 @@ node ../scripts/sync-shared.mjs dsh-soe-decision-check    # ../_shared का �
 ```
 
 प्रकाशन-पूर्व द्वार: `pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run check:readmes`.
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png`: `soe_decision_check` रिपॉज़िटरी की `samples/quickstart/input/SD-001-unsafe.json` (SOE प्रमुख-निर्णय लेजर सामग्री) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट रिपॉज़िटरी के `samples/quickstart` नमूनों से हैं और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 प्लगइन **data-only** है: `src/model.ts` तालिका का आकार घोषित करता है, साझा किट पढ़ने वाला और जाँच-इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hero के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG) से प्रोग्रामेटिक रूप में बनती हैं और सुरक्षित रूप से दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py` `docs/assets/dsh-soe-decision-check-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-soe-decision-check-flow-v5-{light,dark}.svg` लिखता है (hero स्थानीयकृत, संरचना चित्र केवल कमांड token, पाँचों भाषाओं में साझा)। पुराना एकल-स्किन फ़्लो चित्र और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में बनी रहती हैं।
 

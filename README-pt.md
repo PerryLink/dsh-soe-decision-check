@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-hero-en-light.webp" width="100%" alt="dsh-soe-decision-check, faixa: transforma um registo de assuntos de decisão «三重一大» numa lista de que linha, que coluna e o que difere — à direita, a linha 1 tem a data de estudo prévio 2026-03-10 posterior à data da reunião 2026-03-05, e o cartão de diferenças fixa locator / found / expected / fix; só diferenças, a conclusão fica com o revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soe-decision-check/main/docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-soe-decision-check: a chamada soe_decision_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de verificação do registo de decisões (1 warn: a linha 1 tem proposal e basis vazios, com a cláusula e uma sugestão de revisão; 1 verificação SD-006 consta como não executada porque o pacote de regras não configura o domínio de valores de category)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>soe_decision_check</code> — a entrada é o `samples/quickstart/input/SD-001-unsafe.json` do repositório (material do registo de decisões SOE) e a saída é relatório de verificação do registo de decisões (1 warn: a linha 1 tem proposal e basis vazios, com a cláusula e uma sugestão de revisão; 1 verificação SD-006 consta como não executada porque o pacote de regras não configura o domínio de valores de category). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-soe-decision-check
 
@@ -355,6 +354,8 @@ node ../scripts/sync-shared.mjs dsh-soe-decision-check    # copia o kit comparti
 ```
 
 Porta pré-publicação: `pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run check:readmes`.
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-soe-decision-check-tool-card-2026-12-13.png`: `soe_decision_check` foi executada de verdade sobre o `samples/quickstart/input/SD-001-unsafe.json` do repositório (material do registo de decisões SOE) (execução local de `tool.execute()` + `tool.output.render()`; as entradas vêm das amostras `samples/quickstart` do repositório e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 O plugin é **somente dados**: `src/model.ts` declara a forma da tabela, o kit compartilhado fornece o leitor e o motor de verificação, e o pacote de regras declara cada verificação. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o cabeçalho, SVG escrito à mão para a estrutura) e podem ser reexecutadas sem risco: `python scripts/gen-readme-assets.py` escreve `docs/assets/dsh-soe-decision-check-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-soe-decision-check-flow-v5-{light,dark}.svg` (cabeçalho localizado, figura de estrutura só com tokens partilhada pelos cinco idiomas). O diagrama de fluxo antigo e as imagens de demonstração ficam em `docs/assets/` para ligações externas.
 
