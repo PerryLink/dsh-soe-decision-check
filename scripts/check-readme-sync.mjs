@@ -1,7 +1,7 @@
 // README sync gate: every listed dotted README must carry the same number of
 // `## ` sections as the Chinese source, state the published install command,
 // and contain every configuration-table key. Section headings may be
-// translated; README.md (Chinese) is the source of truth, and README.en.md
+// translated; README.md (Chinese) is the source of truth, and README-en.md
 // follows it. The other three languages are not listed here: package.json#files
 // still names the retired dashed files (a red line we may not change), so the
 // gate trims its list rather than chain a package.json edit behind it.
@@ -10,7 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README.en.md']
+const FILES = ['README.md', 'README-en.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-soe-decision-check'
 
 const failures = []
