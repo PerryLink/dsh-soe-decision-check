@@ -6,6 +6,8 @@
 
 # dsh-soe-decision-check
 
+Versión actual `0.2.24`.
+
 **Convierte un registro de asuntos de decisión «三重一大» en una lista de qué no cuadra, dónde y qué corregir: solo diferencias, nunca un veredicto de cumplimiento.**
 
 Un verificador de DeepSeek Harness para el personal de gobierno corporativo y cumplimiento de empresas estatales: lee un registro de decisiones —la cabecera de la empresa más una fila por asunto—, aplica un paquete de reglas versionado y devuelve hallazgos que se pueden ubicar y revisar línea por línea.
