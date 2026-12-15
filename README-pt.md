@@ -17,7 +17,7 @@ Um verificador do DeepSeek Harness para equipes de governança e conformidade de
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-soe-decision-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-soe-decision-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
 
@@ -331,7 +331,7 @@ O plugin declara `inject: ['tools']`: sem o serviço `tools` ele não inicia, en
 
 | Superfície | Estado |
 |---|---|
-| Harness | `engines.dsh` é `>=0.2.1-0 <0.3.0`, aplicado pelo host desde 0.2.1; a faixa de peers é `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`, medida para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2` |
+| Harness | `engines.dsh` é `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`, aplicado pelo host desde 0.2.1; a faixa de peers é `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`, medida para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Qualquer host que rode ESM puro em Node 22.19+; sem código nativo, sem rede, sem chamadas ao modelo. Testado apenas no Linux |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um ano de reuniões use `ptc`, assim o custo do esquema é pago uma vez |
