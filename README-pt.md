@@ -6,7 +6,7 @@
 
 # dsh-soe-decision-check
 
-Versão atual `0.2.27`.
+Versão atual `0.2.28`.
 
 **Transforma um registro de assuntos de decisão «三重一大» em uma lista do que não bate, onde e o que corrigir: apenas diferenças, nunca um veredicto de conformidade.**
 

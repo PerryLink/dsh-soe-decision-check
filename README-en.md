@@ -6,7 +6,7 @@
 
 # dsh-soe-decision-check
 
-Current version `0.2.27`.
+Current version `0.2.28`.
 
 **Turn one “three-important-and-one-large” decision register into a list of what is inconsistent, where, and what to fix — differences only, never a compliance verdict.**
 
