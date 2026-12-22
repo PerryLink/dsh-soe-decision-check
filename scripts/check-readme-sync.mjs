@@ -1,17 +1,15 @@
-// README sync gate: every listed dotted README must carry the same number of
+// README sync gate: every listed README must carry the same number of
 // `## ` sections as the Chinese source, state the published install command,
 // and contain every configuration-table key. Section headings may be
-// translated; README.md (Chinese) is the source of truth, and README-en.md
-// follows it. The other three languages are not listed here: package.json#files
-// still names the retired dashed files (a red line we may not change), so the
-// gate trims its list rather than chain a package.json edit behind it.
+// translated; README.md (Chinese) is the source of truth.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README-en.md']
+const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-soe-decision-check'
+const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
 
 const failures = []
 const read = (file) => {
@@ -29,16 +27,19 @@ const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
 // each row under the configuration section (until the next `## ` heading).
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
-  const start = lines.findIndex((line) => /^##\s+(?:Configuration|配置)\s*$/u.test(line))
+  const start = lines.findIndex((line) => /^##\s+(?:Configuration|配置|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u.test(line))
   if (start === -1) return []
   const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  for (const line of section) {
+  for (let i = 0; i < section.length; i++) {
+    const line = section[i]
     if (!line.startsWith('|')) continue
+    const nextLine = section[i + 1] ?? ''
+    if (/^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u.test(nextLine)) continue
     const cells = line.split('|').map((cell) => cell.trim())
     const key = cells[1]
-    if (key === undefined || key === '' || key === 'Key' || key === '键' || /^-+$/u.test(key)) continue
+    if (key === undefined || key === '' || HEADER_CELLS.has(key) || /^[\s:-]+$/u.test(key)) continue
     const tokens = [...key.matchAll(/`([^`]+)`/gu)].map((match) => match[1])
     if (tokens.length > 0) keys.push(...tokens)
     else keys.push(key)
@@ -52,7 +53,7 @@ if (source === undefined) process.exit(1)
 const expectedSections = sectionCount(source)
 const expectedKeys = configKeysOf(source)
 
-for (let index = 1; index < FILES.length; index++) {
+for (let index = 0; index < FILES.length; index++) {
   const file = FILES[index]
   const text = contents[index]
   if (text === undefined || text === '') continue
