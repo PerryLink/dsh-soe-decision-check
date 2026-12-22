@@ -1,6 +1,6 @@
 {
   "name": "dsh-soe-decision-check",
-  "version": "0.2.28",
+  "version": "0.2.29",
   "description": "核对「三重一大」决策台账的前置研究、会议审议、决议与表决记录留痕，按版本化规则库输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
