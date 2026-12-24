@@ -5,7 +5,7 @@
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -97,7 +97,7 @@ Consulta [docs/configuration.md](docs/configuration.md) para todas las claves de
 
 | Elemento | Requisito |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Gestor de paquetes | `pnpm@11.7.0` |
 | Entorno de ejecución | ESM puro multiplataforma, sin enlaces nativos; compatible con modos `native` y `ptc` |
