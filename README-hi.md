@@ -5,7 +5,7 @@
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -97,7 +97,7 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-
 
 | मद | आवश्यकता |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | पैकेज प्रबंधक | `pnpm@11.7.0` |
 | रनटाइम | क्रॉस-प्लेटफ़ॉर्म शुद्ध ESM, शून्य नेटिव बाइंडिंग; `native` और `ptc` मोड समर्थित |
