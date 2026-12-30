@@ -5,8 +5,8 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 轴1 执行隔离：Plugin Local-Only（插件零外联） · 轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（非 `E2E-Airgapped` 自证，取决于宿主机模型端点）
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 轴1 执行隔离：Plugin Local-Only（插件零外联） · 轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（非 `E2E-Airgapped` 自证，取决于宿主机模型端点）
+<!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**6,594**（2026-10-07 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-07:2026-12-21/dsh-soe-decision-check)；npm 官方口径，含 CI/镜像/爬虫）
@@ -112,8 +112,8 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 
 
 | 项目 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
-| Node.js | `>=24.9.0 <25 || >=26.13.1` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） |
+| Node.js | `^24.22.3 \|\| >=26.13.1` |
 | 包管理器 | `pnpm@11.7.0` |
 | 运行环境 | 全平台纯 ESM，无原生依赖；支持 `native` 与 `ptc` 工具模式 |
 
@@ -145,20 +145,7 @@ pnpm run check   # typecheck + test + check:citations + check:readmes + verify:s
 pnpm run build
 ```
 
-### 装完后第一句试试
-
-> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
-
-*(自带样例路径：`samples/quickstart/input/SD-001-unsafe.json`，零准备直接可测)*
-
-
-### 装完后第一句试试
-
-> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
-
-*(自带样例路径：`samples/quickstart/input/SD-001-unsafe.json`，零准备直接可测)*
-
-
 本项目基于 [Apache License 2.0](LICENSE) 开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
