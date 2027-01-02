@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[中文](README.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 <!-- automd:compat -->
 DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Offline read-only local plugin
@@ -134,13 +134,6 @@ pnpm install
 pnpm run check   # typecheck + test + check:citations + check:readmes + verify:self-contained + check:lockfile
 pnpm run build
 ```
-
-### Try this first after install
-
-> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
-
-*(Bundled sample: `samples/quickstart/input/SD-001-unsafe.json`)*
-
 
 ### Try this first after install
 

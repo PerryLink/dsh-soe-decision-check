@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "SOE decision check",
-    "description": "Turn one “three-important-and-one-large” decision register into a list of what is inconsistent, where, and what to fix — differences only, never a compliance verdict."
+    "description": "Turn one “three-important-and-one-large” decision register into a list of what is inconsistent, where, and what to fix — differences only, never a compliance verdict.",
+    "detail": "docs/MARKET-en.md"
   }
 }
